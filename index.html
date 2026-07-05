@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Company vs Personal Name: CGT & Compounding Calculator</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/dist/tabler-icons.min.css">
+<style>
+  :root {
+    --surface-1: #f7f6f2;
+    --border: #e1e0d9;
+    --text-primary: #24231f;
+    --text-secondary: #5c5a53;
+    --text-muted: #898781;
+    --bg-success: #e8f6ef;
+    --text-success: #1baf7a;
+    --radius: 10px;
+    --bg-page: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 2rem 1rem;
+    background: var(--bg-page);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-primary);
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+  }
+  input[type="range"] {
+    accent-color: #2a78d6;
+  }
+  footer {
+    margin-top: 2rem;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Company vs. Personal Name: Tax &amp; Compounding Calculator</h1>
+
+<h2 class="sr-only">Two charts showing the tax and compounding advantage of investing through a company versus personal name after the CGT discount is scrapped. Chart one shows tax on a $100k gain. Chart two shows portfolio compounding over 10 years at different tax rates.</h2>
+
+<p style="font-size:12px;color:var(--text-secondary);margin:0 0 1.5rem;">Adjust the sliders to model your own numbers.</p>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:2rem;">
+  <div style="background:var(--surface-1);border-radius:12px;padding:1rem 1.25rem;border:0.5px solid var(--border);">
+    <p style="font-size:11px;font-weight:500;color:var(--text-muted);margin:0 0 4px;text-transform:uppercase;letter-spacing:.05em">Personal name</p>
+    <p style="font-size:28px;font-weight:500;margin:0;color:var(--text-primary)" id="personal-tax">$47,000</p>
+    <p style="font-size:12px;color:var(--text-secondary);margin:4px 0 0">tax on gain (47% flat)</p>
+  </div>
+  <div style="background:var(--surface-1);border-radius:12px;padding:1rem 1.25rem;border:0.5px solid var(--border);">
+    <p style="font-size:11px;font-weight:500;color:var(--text-muted);margin:0 0 4px;text-transform:uppercase;letter-spacing:.05em">Company (Pty Ltd)</p>
+    <p style="font-size:28px;font-weight:500;margin:0;color:var(--text-primary)" id="company-tax">$30,000</p>
+    <p style="font-size:12px;color:var(--text-secondary);margin:4px 0 0">tax on gain (30% flat)</p>
+  </div>
+</div>
+
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;">
+  <label style="font-size:13px;color:var(--text-secondary);white-space:nowrap">Capital gain</label>
+  <input type="range" min="10000" max="500000" step="5000" value="100000" id="gain-slider" style="flex:1"/>
+  <span style="font-size:13px;font-weight:500;min-width:72px;text-align:right" id="gain-out">$100,000</span>
+</div>
+
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:2rem;background:var(--bg-success);border-radius:var(--radius);padding:.75rem 1rem;">
+  <i class="ti ti-piggy-bank" aria-hidden="true" style="font-size:18px;color:var(--text-success)"></i>
+  <span style="font-size:13px;color:var(--text-success);font-weight:500">You save <span id="saving">$17,000</span> per gain event inside a company vs personal name</span>
+</div>
+
+<div style="position:relative;width:100%;height:220px;margin-bottom:.5rem;">
+  <canvas id="taxChart" role="img" aria-label="Bar chart comparing tax paid on capital gains in personal name versus company structure">Personal: $47,000 tax. Company: $30,000 tax.</canvas>
+</div>
+
+<div style="display:flex;gap:16px;margin-bottom:2rem;font-size:12px;color:var(--text-secondary);">
+  <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#e34948;display:inline-block"></span>Personal (47%)</span>
+  <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#2a78d6;display:inline-block"></span>Company (30%)</span>
+  <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#1baf7a;display:inline-block"></span>Capital retained in company</span>
+</div>
+
+<p style="font-size:13px;font-weight:500;color:var(--text-primary);margin:0 0 .5rem">Compounding impact over time</p>
+<p style="font-size:12px;color:var(--text-secondary);margin:0 0 1rem">The same $300,000 starting portfolio, assuming realised gains are reinvested annually after tax.</p>
+
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:.75rem;">
+  <label style="font-size:13px;color:var(--text-secondary);white-space:nowrap">Annual return</label>
+  <input type="range" min="5" max="35" step="1" value="20" id="return-slider" style="flex:1"/>
+  <span style="font-size:13px;font-weight:500;min-width:40px;text-align:right" id="return-out">20%</span>
+</div>
+
+<div style="position:relative;width:100%;height:260px;margin-bottom:.5rem;">
+  <canvas id="compoundChart" role="img" aria-label="Line chart showing portfolio compounding over 10 years comparing personal name at 47% tax versus company at 30% tax">Shows company structure significantly outperforms personal name over 10 years due to lower tax drag.</canvas>
+</div>
+
+<div style="display:flex;gap:16px;margin-bottom:1rem;font-size:12px;color:var(--text-secondary);">
+  <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#e34948;display:inline-block"></span>Personal name (47%)</span>
+  <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#2a78d6;display:inline-block"></span>Company Pty Ltd (30%)</span>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+  <div style="background:var(--surface-1);border-radius:12px;padding:1rem 1.25rem;border:0.5px solid var(--border);">
+    <p style="font-size:11px;color:var(--text-muted);margin:0 0 4px">Personal after 10 years</p>
+    <p style="font-size:22px;font-weight:500;margin:0;color:var(--text-primary)" id="personal-end">—</p>
+  </div>
+  <div style="background:var(--surface-1);border-radius:12px;padding:1rem 1.25rem;border:0.5px solid var(--border);">
+    <p style="font-size:11px;color:var(--text-muted);margin:0 0 4px">Company after 10 years</p>
+    <p style="font-size:22px;font-weight:500;margin:0;color:var(--text-primary)" id="company-end">—</p>
+  </div>
+</div>
+
+<footer>Illustrative only — not financial or tax advice.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const fmt = (n) => '$' + Math.round(n).toLocaleString();
+
+let taxChart, compoundChart;
+
+function buildTaxChart(gain) {
+  const personalTax = gain * 0.47;
+  const companyTax = gain * 0.30;
+  const retained = gain - companyTax;
+  document.getElementById('personal-tax').textContent = fmt(personalTax);
+  document.getElementById('company-tax').textContent = fmt(companyTax);
+  document.getElementById('saving').textContent = fmt(personalTax - companyTax);
+  document.getElementById('gain-out').textContent = fmt(gain);
+
+  const data = {
+    labels: ['Tax paid', 'Capital retained'],
+    datasets: [
+      { label: 'Personal (47%)', data: [personalTax, gain - personalTax], backgroundColor: ['#e34948', '#e34948'], borderWidth: 0 },
+      { label: 'Company (30%)', data: [companyTax, retained], backgroundColor: ['#2a78d6', '#1baf7a'], borderWidth: 0 },
+    ]
+  };
+  if (taxChart) taxChart.destroy();
+  taxChart = new Chart(document.getElementById('taxChart'), {
+    type: 'bar',
+    data,
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' ' + fmt(ctx.raw) } } },
+      scales: {
+        x: { stacked: true, grid: { display: false }, ticks: { color: '#898781' } },
+        y: { stacked: true, grid: { color: '#e1e0d9' }, ticks: { color: '#898781', callback: v => '$' + (v/1000).toFixed(0) + 'k' } }
+      }
+    }
+  });
+}
+
+function buildCompoundChart(annualReturn) {
+  document.getElementById('return-out').textContent = annualReturn + '%';
+  const start = 300000;
+  const years = Array.from({length: 11}, (_, i) => i);
+  const r = annualReturn / 100;
+  const personalRate = 0.47;
+  const companyRate = 0.30;
+  const personalData = years.map(y => Math.round(start * Math.pow(1 + r * (1 - personalRate), y)));
+  const companyData = years.map(y => Math.round(start * Math.pow(1 + r * (1 - companyRate), y)));
+
+  document.getElementById('personal-end').textContent = fmt(personalData[10]);
+  document.getElementById('company-end').textContent = fmt(companyData[10]);
+
+  if (compoundChart) compoundChart.destroy();
+  compoundChart = new Chart(document.getElementById('compoundChart'), {
+    type: 'line',
+    data: {
+      labels: years.map(y => y === 0 ? 'Start' : 'Yr ' + y),
+      datasets: [
+        { label: 'Personal (47%)', data: personalData, borderColor: '#e34948', backgroundColor: 'rgba(227,73,72,0.08)', tension: 0.3, fill: true, pointRadius: 3, borderWidth: 2 },
+        { label: 'Company (30%)', data: companyData, borderColor: '#2a78d6', backgroundColor: 'rgba(42,120,214,0.08)', tension: 0.3, fill: true, pointRadius: 3, borderWidth: 2 },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' ' + fmt(ctx.raw) } } },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: '#898781', autoSkip: false } },
+        y: { grid: { color: '#e1e0d9' }, ticks: { color: '#898781', callback: v => '$' + (v/1000).toFixed(0) + 'k' } }
+      }
+    }
+  });
+}
+
+buildTaxChart(100000);
+buildCompoundChart(20);
+
+document.getElementById('gain-slider').addEventListener('input', e => buildTaxChart(+e.target.value));
+document.getElementById('return-slider').addEventListener('input', e => buildCompoundChart(+e.target.value));
+</script>
+</body>
+</html>
